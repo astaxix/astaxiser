@@ -61,6 +61,9 @@ const LegalDatenschutz: React.FC<LegalDatenschutzProps> = ({ isOpen, onClose }) 
 
           <section>
             <h3 className="text-[10px] font-black uppercase tracking-widest text-black mb-3">5. Plugins und Tools</h3>
+            <h4 className="font-bold text-black mb-2">Einsatz von Künstlicher Intelligenz (KI)</h4>
+            <p className="mb-4">Diese Website verwendet KI-gestützte Werkzeuge zur Erstellung und Bearbeitung von Texten und Bildern.</p>
+
             <h4 className="font-bold text-black mb-2">Google Maps</h4>
             <p>Diese Seite nutzt über eine API den Kartendienst Google Maps. Anbieter ist die Google Ireland Limited („Google“), Gordon House, Barrow Street, Dublin 4, Irland.</p>
           </section>
