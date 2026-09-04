@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
-import { X, MapPin, Navigation, Calendar, Clock, ArrowRight, CheckCircle, ShoppingBag, Plane, Package, Heart, GraduationCap, Bus, Accessibility, ArrowUpDown, CreditCard, Wallet, Landmark, Search, ShieldCheck, Loader2, MailCheck, AlertCircle, Phone, LocateFixed } from 'lucide-react';
+import { X, MapPin, Navigation, Calendar, Clock, ArrowRight, CheckCircle, ShoppingBag, Plane, Package, Heart, GraduationCap, Bus, Accessibility, ArrowUpDown, CreditCard, Wallet, Landmark, Search, ShieldCheck, Loader2, MailCheck, AlertCircle, Phone, LocateFixed, Train } from 'lucide-react';
 import Button from '@/components/AppButton.tsx';
 import LiveMap from '@/components/AppLiveMap.tsx';
 import Logo from '@/components/AppLogo.tsx';
 import { BookingDetails, BookingServiceOption, PaymentMethod } from '@/types';
-import { fetchPlaceSuggestions } from '@/services/locationService';
+import { fetchPlaceSuggestions, geocodeAddress, PlaceSuggestion } from '@/services/locationService';
 import { sendBookingEmailToOwner, sendBookingEmailToCustomer } from '@/services/emailService';
 import { calculateFullTripMetrics, checkAvailability, saveBooking, calculateRoute, calculatePrice } from '@/services/bookingService';
 
@@ -29,7 +29,7 @@ const SERVICE_OPTIONS: BookingServiceOption[] = [
 const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, preselectedType, mode = 'booking' }) => {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [activeInput, setActiveInput] = useState<'pickup' | 'destination' | null>(null);
-  const [suggestions, setSuggestions] = useState<{label: string, lat: number, lon: number}[]>([]);
+  const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
   const [routeDistance, setRouteDistance] = useState<number | null>(null);
   const [routeDuration, setRouteDuration] = useState<number | null>(null);
@@ -111,7 +111,7 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
         const results = await fetchPlaceSuggestions(term);
         setSuggestions(results);
         setIsLoadingSuggestions(false);
-      }, 300);
+      }, 250);
       return () => clearTimeout(delay);
     } else {
       setSuggestions([]);
@@ -122,7 +122,7 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
     setDetails(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSelectSuggestion = (suggestion: {label: string, lat: number, lon: number}) => {
+  const handleSelectSuggestion = (suggestion: PlaceSuggestion) => {
     if (activeInput === 'pickup') {
       updateField('pickup', suggestion.label);
       setPickupCoords({ lat: suggestion.lat, lon: suggestion.lon });
@@ -132,6 +132,59 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
     }
     setActiveInput(null);
     setSuggestions([]);
+  };
+
+  const handleStep1Proceed = async () => {
+    if (!details.pickup.trim() || !details.destination.trim()) return;
+
+    setIsProcessing(true);
+    setProcessingStatus('Berechne Fahrstrecke & Route...');
+
+    try {
+      let currentPickup = pickupCoords;
+      let currentDest = destCoords;
+
+      if (!currentPickup) {
+        const geo = await geocodeAddress(details.pickup);
+        if (geo) {
+          currentPickup = { lat: geo.lat, lon: geo.lon };
+          setPickupCoords(currentPickup);
+          updateField('pickup', geo.label);
+        }
+      }
+
+      if (!currentDest) {
+        const geo = await geocodeAddress(details.destination);
+        if (geo) {
+          currentDest = { lat: geo.lat, lon: geo.lon };
+          setDestCoords(currentDest);
+          updateField('destination', geo.label);
+        }
+      }
+
+      if (!currentPickup || !currentDest) {
+        setProcessingStatus('Adresse bitte aus Vorschlägen auswählen.');
+        setTimeout(() => setProcessingStatus(''), 3000);
+        return;
+      }
+
+      const metrics = await calculateFullTripMetrics(currentPickup, currentDest);
+      setTripMetrics(metrics);
+      setRouteDistance(metrics.rideDistanceKm);
+      setRouteDuration(metrics.durationMin);
+
+      if (mode === 'calculator') {
+        setStep(3);
+      } else {
+        setStep(2);
+      }
+    } catch (err) {
+      console.error('Error proceeding from step 1:', err);
+      setProcessingStatus('Berechnung fehlgeschlagen.');
+      setTimeout(() => setProcessingStatus(''), 3000);
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleFinalSubmit = async () => {
@@ -328,6 +381,7 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
                           value={details.pickup} 
                           onChange={e => {updateField('pickup', e.target.value); setActiveInput('pickup'); setShowAvailabilityError(false);}}
                           onFocus={() => setActiveInput('pickup')}
+                          onKeyDown={e => { if (e.key === 'Enter') handleStep1Proceed(); }}
                         />
                         {details.pickup && (
                           <button 
@@ -349,6 +403,7 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
                           value={details.destination}
                           onChange={e => {updateField('destination', e.target.value); setActiveInput('destination'); setShowAvailabilityError(false);}}
                           onFocus={() => setActiveInput('destination')}
+                          onKeyDown={e => { if (e.key === 'Enter') handleStep1Proceed(); }}
                         />
                         {details.destination && (
                           <button 
@@ -363,7 +418,7 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
                     </div>
 
                     {activeInput && (details.pickup || details.destination || activeInput === 'pickup') && (
-                      <div className="absolute left-0 top-full mt-2 w-full bg-white rounded-[20px] shadow-[0_25px_60px_rgba(0,0,0,0.15)] border border-gray-100 z-50 p-3 animate-slideUp max-h-[200px] overflow-y-auto">
+                      <div className="absolute left-0 top-full mt-2 w-full bg-white rounded-[20px] shadow-[0_25px_60px_rgba(0,0,0,0.15)] border border-gray-100 z-50 p-3 animate-slideUp max-h-[220px] overflow-y-auto">
                         <div className="text-[9px] font-black text-gray-300 uppercase tracking-widest mb-2 px-3 flex justify-between items-center">
                            <span>Adressvorschläge</span>
                            {isLoadingSuggestions && <Loader2 size={10} className="animate-spin text-secondary"/>}
@@ -388,12 +443,37 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
                           <button 
                             key={i} 
                             onClick={() => handleSelectSuggestion(s)} 
-                            className="w-full text-left p-2.5 hover:bg-gray-50 rounded-xl flex items-center gap-3 transition-all group"
+                            className="w-full text-left p-2.5 hover:bg-gray-50 rounded-xl flex items-center gap-3 transition-all group border-b border-gray-50/50 last:border-0"
                           >
-                            <div className="bg-gray-100 p-1.5 rounded-lg text-gray-400 group-hover:bg-secondary group-hover:text-white transition-colors">
-                                <MapPin size={14} />
+                            <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${
+                              s.type === 'airport' ? 'bg-amber-500/10 text-amber-600 group-hover:bg-amber-500 group-hover:text-white' :
+                              s.type === 'station' ? 'bg-blue-500/10 text-blue-600 group-hover:bg-blue-500 group-hover:text-white' :
+                              s.type === 'hospital' ? 'bg-rose-500/10 text-rose-600 group-hover:bg-rose-500 group-hover:text-white' :
+                              'bg-gray-100 text-gray-500 group-hover:bg-secondary group-hover:text-white'
+                            }`}>
+                              {s.type === 'airport' ? <Plane size={15} /> :
+                               s.type === 'station' ? <Train size={15} /> :
+                               s.type === 'hospital' ? <Heart size={15} /> :
+                               <MapPin size={15} />}
                             </div>
-                            <span className="font-bold text-[10px] text-gray-800 line-clamp-2 leading-relaxed">{s.label}</span>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-extrabold text-xs text-gray-900 truncate block">{s.label}</span>
+                                {s.type === 'airport' && (
+                                  <span className="bg-amber-100 text-amber-800 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider flex-shrink-0">
+                                    Flughafen
+                                  </span>
+                                )}
+                                {s.type === 'station' && (
+                                  <span className="bg-blue-100 text-blue-800 text-[8px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider flex-shrink-0">
+                                    Bahnhof
+                                  </span>
+                                )}
+                              </div>
+                              {s.subtitle && (
+                                <span className="text-[10px] text-gray-400 font-medium block truncate mt-0.5">{s.subtitle}</span>
+                              )}
+                            </div>
                           </button>
                         )) : !isLoadingSuggestions && (
                           <div className="p-3 text-center text-[10px] text-gray-400 font-bold italic">Keine Ergebnisse</div>
@@ -600,7 +680,7 @@ const BookingOverlay: React.FC<BookingOverlayProps> = ({ isOpen, onClose, presel
                     </button>
                 )}
                 <button 
-                  onClick={step === 1 ? (mode === 'calculator' ? () => setStep(3) : () => setStep(2)) : step === 2 ? checkRideAvailability : step === 3 ? (mode === 'calculator' ? onClose : handleFinalSubmit) : () => setStep(s => (s+1) as any)}
+                  onClick={step === 1 ? handleStep1Proceed : step === 2 ? checkRideAvailability : step === 3 ? (mode === 'calculator' ? onClose : handleFinalSubmit) : () => setStep(s => (s+1) as any)}
                   disabled={isProcessing || isCheckingAvailability || (step === 1 && (!details.pickup || !details.destination)) || (step === 3 && mode === 'booking' && (!details.name || !details.phone || !details.email))}
                   className="flex-1 bg-black text-white h-16 rounded-2xl font-black uppercase tracking-widest text-xs disabled:opacity-20 flex items-center justify-center gap-3 shadow-xl hover:bg-dark transition-all transform active:scale-95"
                 >
