@@ -44,8 +44,8 @@ export default function AppTaxiDe() {
           <img src="/taxi-de-download-qr.svg" alt="" width={100} height={100} loading="lazy" className="size-[100px] shrink-0" />
           <span className="flex flex-col gap-1">
             <ArrowDownToLine size={17} aria-hidden="true" className="text-[#81460f]" />
-            <strong className="text-sm leading-snug">{store ? 'Zum Download' : 'QR-Code scannen'}</strong>
-            <span className="text-xs leading-snug text-[#57483b]">{store ? store.name : 'Oder hier klicken'}</span>
+            <strong className="text-sm leading-snug">Scannen oder tippen</strong>
+            <span className="text-xs leading-snug text-[#57483b]">Für iPhone &amp; Android</span>
           </span>
         </a>
       </div>
