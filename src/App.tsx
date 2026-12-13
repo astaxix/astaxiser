@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from '@/components/AppHeader.tsx';
 import Hero from '@/components/AppHero.tsx';
-import AppTaxiDe, { TaxiDeDownloadPage } from '@/components/AppTaxiDe.tsx';
+import { TaxiDeDownloadPage } from '@/components/AppTaxiDe.tsx';
 import About from '@/components/AppAbout.tsx';
 import Services from '@/components/AppServices.tsx';
 import News from '@/components/AppNews.tsx';
@@ -86,7 +86,6 @@ export default function App() {
               onOpenCalculator={() => openBooking(null, 'calculator')}
             />
             <Hero onOpenBooking={() => openBooking()} />
-            <AppTaxiDe />
             <About />
             <Services 
               onOpenTaxiCare={() => setIsTaxiCareOpen(true)} 

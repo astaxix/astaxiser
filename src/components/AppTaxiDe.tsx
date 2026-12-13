@@ -14,13 +14,16 @@ function mobileStore() {
   return null;
 }
 
-function StoreLinks() {
+function StoreLinks({ dark = false }: { dark?: boolean }) {
+  const base = 'inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ed922d]';
+  const appleStyle = dark ? 'border-[#585858] bg-[#242424] text-[#fafafa] hover:border-[#ffae55] hover:bg-[#302b26]' : 'border-transparent bg-[#151515] text-white hover:bg-[#353535]';
+  const googleStyle = dark ? appleStyle : 'border-[#bcae9c] bg-white text-[#211912] hover:bg-[#f1e8dc]';
   return (
     <div className="flex flex-wrap gap-2.5">
-      <a href={APP_STORE} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#151515] px-4 py-2 text-sm font-bold text-white hover:bg-[#353535] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a4c10]">
+      <a href={APP_STORE} className={base + " " + appleStyle}>
         App Store <ExternalLink size={14} aria-hidden="true" />
       </a>
-      <a href={GOOGLE_PLAY} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#bcae9c] bg-white px-4 py-2 text-sm font-bold text-[#211912] hover:bg-[#f1e8dc] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a4c10]">
+      <a href={GOOGLE_PLAY} className={base + " " + googleStyle}>
         Google Play <ExternalLink size={14} aria-hidden="true" />
       </a>
     </div>
@@ -30,31 +33,31 @@ function StoreLinks() {
 export default function AppTaxiDe() {
   const store = mobileStore();
   return (
-    <section id="taxi-de" aria-labelledby="taxi-de-title" className="scroll-mt-24 bg-[#f8f9fa] px-4 py-8 md:px-6 md:py-12">
-      <div className="mx-auto grid max-w-6xl gap-5 rounded-2xl border border-[#e4d8c8] bg-[#fff9f0] p-5 text-[#231b14] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center md:gap-9 md:p-8">
+    <section id="taxi-de" aria-labelledby="taxi-de-title" className="mt-6 scroll-mt-24 border-t border-[#454545] pt-5 sm:mt-8 sm:pt-7">
+      <div className="grid min-w-0 gap-4 text-white sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6">
         <div>
           <div className="mb-3 flex items-center gap-3 md:gap-4">
             <a href={store?.href ?? DOWNLOAD_PATH}
               aria-label={store ? `Taxi.de im ${store.name} öffnen` : 'Taxi.de herunterladen'}
-              className="inline-flex shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a4c10]">
+              className="inline-flex shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ed922d]">
               <img src="/taxi-de-app-icon.webp" alt="" width={60} height={60} decoding="async" className="size-12 rounded-xl object-cover md:size-[60px]" />
             </a>
             <div className="min-w-0">
-              <p className="mb-1 text-[10px] font-bold tracking-wider text-[#81460f] md:text-xs">FÜR IPHONE UND ANDROID</p>
+              <p className="mb-1 text-[10px] font-bold tracking-wider text-[#ffae55] md:text-xs">FÜR IPHONE UND ANDROID</p>
               <h2 id="taxi-de-title" className="text-xl font-extrabold tracking-tight md:text-3xl">Jetzt auch auf Taxi.de</h2>
             </div>
           </div>
-          <p className="mb-5 max-w-lg text-sm leading-relaxed text-[#57483b] md:text-base">AS Taxi und Mietwagen Service finden Sie jetzt auch in der Taxi.de-App.</p>
-          <StoreLinks />
+          <p className="mb-5 max-w-lg text-sm leading-relaxed text-[#cfc8c0] md:text-base">AS Taxi und Mietwagen Service finden Sie jetzt auch in der Taxi.de-App.</p>
+          <StoreLinks dark />
         </div>
         <a href={store?.href ?? DOWNLOAD_PATH}
           aria-label={store ? `Taxi.de im ${store.name} öffnen` : 'Taxi.de herunterladen: App Store oder Google Play auswählen'}
-          className="group flex w-full max-w-60 items-center gap-3 rounded-xl border border-[#e4d8c8] bg-white p-3 text-[#211912] hover:border-[#ad651e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a4c10]">
-          <img src="/taxi-de-download-qr.svg" alt="" width={100} height={100} loading="lazy" className="size-[100px] shrink-0" />
+          className="group flex w-full items-center gap-3 rounded-xl border border-[#484848] bg-[#1f1f1f] p-3 text-white hover:border-[#ffae55] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ed922d] sm:w-56">
+          <img src="/taxi-de-download-qr.svg" alt="" width={88} height={88} loading="lazy" className="size-[88px] shrink-0 rounded-sm" />
           <span className="flex flex-col gap-1">
-            <ArrowDownToLine size={17} aria-hidden="true" className="text-[#81460f]" />
+            <ArrowDownToLine size={17} aria-hidden="true" className="text-[#ffae55]" />
             <strong className="text-sm leading-snug">Scannen oder tippen</strong>
-            <span className="text-xs leading-snug text-[#57483b]">Für iPhone &amp; Android</span>
+            <span className="text-xs leading-snug text-[#cfc8c0]">Für iPhone &amp; Android</span>
           </span>
         </a>
       </div>

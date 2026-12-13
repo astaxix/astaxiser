@@ -15,7 +15,7 @@ const Services: React.FC<ServicesProps> = ({ onOpenTaxiCare }) => {
         {/* Intro */}
         <div className="text-center mb-20">
           <h2 className="text-secondary font-bold text-xs tracking-[0.3em] uppercase mb-4">Leistungen</h2>
-          <h3 className="text-3xl md:text-4xl font-bold text-black mb-8 max-w-4xl mx-auto leading-tight">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-8 max-w-4xl mx-auto leading-tight [overflow-wrap:anywhere]">
             Unser Leistungsspektrum im Überblick <br/> 
             <span className="text-2xl font-light text-gray-600">außer die klassischen Taxifahrten sind</span>
           </h3>

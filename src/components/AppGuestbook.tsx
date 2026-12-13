@@ -137,7 +137,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isAdmin }) => {
 
         <div className="max-w-4xl mx-auto">
           {/* Form to add review */}
-          <div className="bg-gray-50 rounded-[40px] p-8 mb-16 border border-gray-100 shadow-sm">
+          <div className="bg-gray-50 rounded-[40px] p-4 sm:p-8 mb-16 border border-gray-100 shadow-sm">
             <h4 className="text-xl font-black mb-6">{isAdmin ? 'Bewertung hinzufügen (Admin)' : 'Bewertung hinterlassen'}</h4>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -149,7 +149,7 @@ const Guestbook: React.FC<GuestbookProps> = ({ isAdmin }) => {
                   onChange={(e) => setName(e.target.value)}
                   required
                 />
-                <div className="flex items-center gap-2 bg-white rounded-2xl p-4 border border-gray-100">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 bg-white rounded-2xl p-3 sm:p-4 border border-gray-100">
                   <span className="text-xs font-black uppercase text-gray-400 mr-2">Bewertung:</span>
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button 

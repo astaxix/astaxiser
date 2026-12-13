@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import Button from '@/components/AppButton.tsx';
-import { Phone, Mail, MessageCircle, Calendar } from 'lucide-react';
+import { Phone, Mail, MessageCircle, Calendar, ArrowUpRight, ArrowRight } from 'lucide-react';
+import AppTaxiDe from '@/components/AppTaxiDe';
 import { CONTACT_INFO } from '@/constants';
 
 interface HeroProps {
@@ -10,6 +11,9 @@ interface HeroProps {
 }
 
 const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
+
+  const actionClass = "group flex min-h-14 w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffae55] sm:px-5";
+  const supportingAction = actionClass + " border border-[#444] bg-[#222] text-[#fafafa] hover:border-[#ad7540] hover:bg-[#2b2723]";
 
   return (
     <section id="home" className="relative overflow-visible">
@@ -80,88 +84,36 @@ const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
         </motion.div>
       </div>
 
-      {/* Contact & Booking Options Area */}
-      <div className="relative z-10 w-full bg-[#f8f9fa] pt-12 md:pt-16 pb-8 md:pb-10 px-6">
-        <div className="container mx-auto max-w-6xl bg-white p-8 md:p-12 rounded-sm shadow-2xl border border-gray-100">
-          
-          <div className="text-center mb-10">
-            <h3 className="text-2xl md:text-3xl font-black text-black uppercase tracking-tighter mb-2">
-              Sie brauchen ein Taxi?
-            </h3>
-            <p className="text-gray-400 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em]">
-              Wählen Sie Ihre bevorzugte Option
-            </p>
+      <div id="fahrt-buchen" className="relative bg-[#f7f7f7] px-4 py-6 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-6xl rounded-2xl bg-[#151515] p-5 text-white sm:rounded-[1.4rem] sm:p-8 lg:p-10">
+          <div className="mb-5">
+            <p className="mb-2 text-xs font-bold tracking-[0.12em] text-[#ffae55]">AS TAXI &amp; MIETWAGEN</p>
+            <h2 className="text-[1.65rem] font-extrabold leading-tight tracking-tight sm:text-4xl">Wie möchten Sie buchen?</h2>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            
-            {/* Online Buchen */}
-            <button 
-              onClick={onOpenBooking}
-              className="bg-secondary w-full p-5 rounded-sm text-center group transition-all duration-300 hover:bg-[#d17a1a] shadow-md flex items-center justify-between px-8"
-            >
-              <div className="flex items-center gap-4">
-                <Calendar size={20} className="text-white" />
-                <span className="text-white font-black text-sm uppercase tracking-widest">
-                  Online Buchen
-                </span>
-              </div>
-              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white group-hover:bg-white group-hover:text-secondary transition-all">
-                <span className="text-lg">→</span>
-              </div>
+          <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+            <button type="button" onClick={onOpenBooking}
+              className={actionClass + " bg-[#ed922d] text-[#15110d] hover:bg-[#ffac50]"}>
+              <Calendar size={20} aria-hidden="true" className="shrink-0" />
+              Online buchen
+              <ArrowRight size={18} aria-hidden="true" className="ml-auto shrink-0" />
             </button>
-
-            {/* Anruf */}
-            <a 
-              href={`tel:${CONTACT_INFO.phone.replace(/\s/g, '')}`}
-              className="bg-black w-full p-5 rounded-sm text-center group transition-all duration-300 hover:bg-gray-900 shadow-md flex items-center justify-between px-8"
-            >
-              <div className="flex items-center gap-4">
-                <Phone size={20} className="text-white" />
-                <span className="text-white font-black text-sm uppercase tracking-widest">
-                  Anrufen
-                </span>
-              </div>
-              <div className="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center text-white group-hover:bg-secondary transition-all">
-                <span className="text-lg">→</span>
-              </div>
+            <a href={`tel:${CONTACT_INFO.phone.replace(/\s/g, '')}`} className={supportingAction}>
+              <Phone size={20} aria-hidden="true" className="shrink-0 text-[#ffae55]" />
+              Anrufen
+              <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0 text-[#c5bdb4]" />
             </a>
-
-            {/* WhatsApp */}
-            <a 
-              href={`https://wa.me/${CONTACT_INFO.mobile.replace(/[^0-9]/g, '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#25D366] w-full p-5 rounded-sm text-center group transition-all duration-300 hover:bg-[#1eb954] shadow-md flex items-center justify-between px-8"
-            >
-              <div className="flex items-center gap-4">
-                <MessageCircle size={20} className="text-white" />
-                <span className="text-white font-black text-sm uppercase tracking-widest">
-                  WhatsApp Chat
-                </span>
-              </div>
-              <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#25D366] transition-all">
-                <span className="text-lg">→</span>
-              </div>
+            <a href={`https://wa.me/${CONTACT_INFO.mobile.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className={supportingAction}>
+              <MessageCircle size={20} aria-hidden="true" className="shrink-0 text-[#ffae55]" />
+              WhatsApp
+              <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0 text-[#c5bdb4]" />
             </a>
-
-            {/* Email */}
-            <a 
-              href={`mailto:${CONTACT_INFO.email}?subject=Anfrage%20über%20Website`}
-              className="bg-gray-100 w-full p-5 rounded-sm text-center group transition-all duration-300 hover:bg-gray-200 shadow-sm flex items-center justify-between px-8 border border-gray-200"
-            >
-              <div className="flex items-center gap-4">
-                <Mail size={20} className="text-black" />
-                <span className="text-black font-black text-sm uppercase tracking-widest">
-                  Email schreiben
-                </span>
-              </div>
-              <div className="w-8 h-8 bg-black/5 rounded-full flex items-center justify-center text-black group-hover:bg-black group-hover:text-white transition-all">
-                <span className="text-lg">→</span>
-              </div>
+            <a href={`mailto:${CONTACT_INFO.email}?subject=Anfrage%20über%20Website`} className={supportingAction}>
+              <Mail size={20} aria-hidden="true" className="shrink-0 text-[#ffae55]" />
+              E-Mail schreiben
+              <ArrowUpRight size={17} aria-hidden="true" className="ml-auto shrink-0 text-[#c5bdb4]" />
             </a>
-
           </div>
+          <AppTaxiDe />
         </div>
       </div>
     </section>

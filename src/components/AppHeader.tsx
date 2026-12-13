@@ -64,18 +64,18 @@ const Header: React.FC<HeaderProps> = ({ onOpenBooking, onOpenCalculator }) => {
 
   return (
     <header 
-      className={`fixed w-full z-50 transition-all duration-700 py-4 md:py-6 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 py-4 md:py-6 ${
         isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
       }`}
       style={{
         background: isVisible ? 'black' : 'transparent'
       }}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
+      <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
         
         {/* Logo Component - Matches uploaded SVG */}
-        <Link to="/" className="flex items-center group relative">
-            <Logo className="h-12 md:h-16 w-auto transition-transform duration-300 group-hover:scale-105" variant="light" />
+        <Link to="/" className="flex min-w-0 items-center group relative">
+            <Logo className="h-12 md:h-16 max-w-[42vw] w-auto md:max-w-none transition-transform duration-300 group-hover:scale-105" variant="light" />
         </Link>
 
         {/* Desktop Nav */}
@@ -108,7 +108,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenBooking, onOpenCalculator }) => {
         </div>
 
         {/* Mobile Action Buttons & Menu Button */}
-        <div className="lg:hidden flex items-center gap-3">
+        <div className="lg:hidden flex shrink-0 items-center gap-2 sm:gap-3">
           <button 
             onClick={onOpenBooking}
             className="flex items-center justify-center px-4 h-10 bg-secondary text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-secondary transition-all"
@@ -118,6 +118,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenBooking, onOpenCalculator }) => {
           <button 
             className="flex items-center justify-center w-10 h-10 text-white hover:text-secondary transition-colors ml-1"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
