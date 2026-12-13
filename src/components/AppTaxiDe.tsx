@@ -33,8 +33,17 @@ export default function AppTaxiDe() {
     <section id="taxi-de" aria-labelledby="taxi-de-title" className="scroll-mt-24 bg-[#f8f9fa] px-4 py-8 md:px-6 md:py-12">
       <div className="mx-auto grid max-w-6xl gap-5 rounded-2xl border border-[#e4d8c8] bg-[#fff9f0] p-5 text-[#231b14] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center md:gap-9 md:p-8">
         <div>
-          <p className="mb-2 flex items-center gap-2 text-xs font-bold tracking-wider text-[#81460f]"><Smartphone size={17} aria-hidden="true" /> FÜR IPHONE UND ANDROID</p>
-          <h2 id="taxi-de-title" className="mb-2 text-2xl font-extrabold tracking-tight md:text-3xl">Jetzt auch auf Taxi.de</h2>
+          <div className="mb-3 flex items-center gap-3 md:gap-4">
+            <a href={store?.href ?? DOWNLOAD_PATH}
+              aria-label={store ? `Taxi.de im ${store.name} öffnen` : 'Taxi.de herunterladen'}
+              className="inline-flex shrink-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a4c10]">
+              <img src="/taxi-de-app-icon.webp" alt="" width={60} height={60} decoding="async" className="size-12 rounded-xl object-cover md:size-[60px]" />
+            </a>
+            <div className="min-w-0">
+              <p className="mb-1 text-[10px] font-bold tracking-wider text-[#81460f] md:text-xs">FÜR IPHONE UND ANDROID</p>
+              <h2 id="taxi-de-title" className="text-xl font-extrabold tracking-tight md:text-3xl">Jetzt auch auf Taxi.de</h2>
+            </div>
+          </div>
           <p className="mb-5 max-w-lg text-sm leading-relaxed text-[#57483b] md:text-base">AS Taxi und Mietwagen Service finden Sie jetzt auch in der Taxi.de-App.</p>
           <StoreLinks />
         </div>
